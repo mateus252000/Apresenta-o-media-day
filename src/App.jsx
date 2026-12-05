@@ -378,17 +378,27 @@ export default function App() {
         .anim-spin-slow { animation: spinSlow 24s linear infinite; transform-origin: center; }
         .anim-lift { animation: barbellLift 2.4s ease-in-out infinite; }
         .anim-flash { animation: flashBurst 3s ease-in-out infinite; }
+
+        html, body {
+          margin: 0;
+          padding: 0;
+          width: 100%;
+          height: 100%;
+          overflow: hidden;
+          overscroll-behavior: none;
+          background-color: #160E2C;
+        }
       `}</style>
 
-      {/* FRAME VERTICAL 9:16 RESPONSIVO */}
+      {/* FRAME VERTICAL 9:16 RESPONSIVO (100% FIXO NA TELA DO CELULAR SEM VÃOS OU ROLAGEM) */}
       <div
         onPointerDown={handleStoryPointerDown}
         onPointerUp={handleStoryPointerUp}
         onPointerCancel={handleStoryPointerCancel}
         onContextMenu={(e) => e.preventDefault()}
-        className={`relative w-full max-w-[430px] ${
-          isViewOnly ? 'h-[100dvh] sm:h-[92dvh] sm:max-h-[860px]' : 'h-[86dvh] sm:h-[82dvh] sm:max-h-[820px]'
-        } bg-[#160E2C] rounded-none sm:rounded-[28px] shadow-[0_0_60px_rgba(124,58,237,0.3)] border-0 sm:border border-[#8B5CF6]/30 overflow-hidden flex flex-col justify-between touch-manipulation cursor-pointer`}
+        className={`fixed inset-0 sm:static w-full sm:max-w-[430px] ${
+          isViewOnly ? 'h-full sm:h-[92dvh] sm:max-h-[860px]' : 'h-[86dvh] sm:h-[82dvh] sm:max-h-[820px]'
+        } bg-[#160E2C] rounded-none sm:rounded-[28px] shadow-[0_0_60px_rgba(124,58,237,0.3)] border-0 sm:border border-[#8B5CF6]/30 overflow-hidden overscroll-none flex flex-col justify-between touch-manipulation cursor-pointer`}
       >
         {/* Grid Técnico de Fundo */}
         <div
@@ -449,7 +459,7 @@ export default function App() {
           </span>
         </div>
 
-        {/* PALCO CENTRAL DA ANIMAÇÃO */}
+        {/* PALCO CENTRAL DA ANIMAÇÃO (AJUSTÁVEL A QUALQUER ALTURA DE TELA) */}
         <div
           key={currentScene}
           className="relative z-10 flex-1 min-h-0 flex flex-col justify-between px-5 sm:px-7 py-3 sm:py-5 overflow-y-auto no-scrollbar"
